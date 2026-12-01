@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 Week 1 Assignment</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.11/vue.js"></script>
+</head>
+<body>
+<div class="main-wrapper" id="vue">
+    <header class="header">
+        <h1>Fresh Food To Go</h1>
+    </header>
+
+    <main class="catalog">
+        <h2>Selections</h2>
+        <p class="cart-count" v-if="cartCount > 0">Items in cart: {{ cartCount }}</p>
+        <div class="product-grid">
+            <article class="product" v-for="item in products">
+                <img v-bind:src="item.image" v-bind:alt="item.name">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <button type="button" v-on:click="addToCart">Add to Cart</button>
+            </article>
+        </div>
+    </main>
+</div>
+
+<script>
+new Vue({
+    el: '#vue',
+    data: {
+        cartCount: 0,
+        products: [
+            { name: 'Pasta', description: 'Fresh pasta with herbs and tomato sauce', image: 'images/Spaghetti_aglio,_olio_e_peperoncino_(16284859030).jpg' },
+            { name: 'Red Crab', description: 'Fresh breaded crab with asparagus', image: 'images/Jacques_Lameloise,_escabèche_d\'écrevisses_sur_gaspacho_d\'asperge_et_cresson.jpg' },
+            { name: 'Breakfast Special', description: 'Classic breakfast with eggs and bacon', image: 'images/Breakfast_at_Irving_Street_Kitchen.jpg' },
+            { name: 'Sea Scallops', description: 'Fresh linguine with seasonal seafood', image: 'images/Seafood_linguine.jpg' },
+            { name: 'Ultimate Kebab', description: 'Beef, lamb and chicken grilled', image: 'images/Various_kebab.jpg' },
+            { name: 'Chicken Steak', description: 'Chicken steak with pepper sauce', image: 'images/Chicken_steak_with_pepper_sauce.jpg' },
+            { name: 'Filet Mignon', description: 'Tender beef with a rich wine sauce', image: 'images/Filet_mignon_et_foie_gras_au_muscat_de_Beaumes-de-Venise,_Pastis_Bistro,_Palo_Alto.jpg' },
+            { name: 'Bistro Lunch', description: 'Chef special from the lunch menu', image: 'images/Dishes_at_Bistro_C,_Hastings_Street,_Noosa_Heads,_Queensland_02.jpg' },
+            { name: 'Chicken & Crepes', description: 'Roasted chicken and fresh crepes', image: 'images/2011-04-09_17.02.43,_Whispers_Cafe_and_Creperie,_Belmont,_CA_(5982715933).jpg' },
+            { name: 'Top Burger', description: 'Grilled burger with fresh vegetables', image: 'images/Hamburguesa_de_carne.jpg' },
+            { name: 'Chicken Garlic Pizza', description: 'Wood-fired pizza with garlic chicken', image: 'images/Round_Table_chicken_&_garlic_pizza.jpeg' },
+            { name: 'Stir-Fried Noodles', description: 'Fresh noodles stir-fried with vegetables', image: 'images/Stir_Fry_Wok_-_Free_For_Commercial_Use_-_FFCU_(27159057131).jpg' }
+        ]
+    },
+    methods: {
+        addToCart: function () {
+            this.cartCount += 1;
+        }
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css?family=Bitter:400,400italic,700');
+
+$white: rgb(255, 255, 255);
+$black: rgb(0, 0, 0);
+$header-start: rgb(22, 34, 42);
+$header-end: rgb(58, 96, 115);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Bitter", serif;
+}
+
+body {
+  min-height: 100vh;
+  background: $white;
+  color: $black;
+}
+
+.main-wrapper {
+  width: 78%;
+  max-width: 80em;
+  margin: 5.4em auto 0;
+  border: 2px solid $header-end;
+  border-bottom: 2px solid $header-end;
+  background: $white;
+}
+
+.header {
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, $header-end 0%, $header-start 100%);
+  border-bottom: 1px solid $black;
+
+  h1 {
+    color: $white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.catalog {
+  min-height: 404px;
+  padding: 6px 15% 8px;
+
+  h2 {
+    margin: 2px 0 10px;
+    font-size: 10px;
+    line-height: 1;
+  }
+}
+
+.cart-count {
+  margin: 0 0 5px;
+  font-size: 9px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 84px);
+  justify-content: space-between;
+  row-gap: 16px;
+}
+
+.product {
+  width: 84px;
+  text-align: center;
+
+  img {
+    width: 84px;
+    height: 84px;
+    display: block;
+    object-fit: cover;
+  }
+
+  h3 {
+    height: 12px;
+    margin-top: 4px;
+    overflow: hidden;
+    font-size: 6.5px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+
+  p {
+    height: 10px;
+    overflow: hidden;
+    font-size: 5px;
+    line-height: 10px;
+  }
+
+  button {
+    height: 13px;
+    margin-top: 1px;
+    padding: 0 4px;
+    border: 1px solid rgba(0, 0, 0, 0.24);
+    border-radius: 1px;
+    background: $white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    color: $black;
+    font-size: 5px;
+    cursor: pointer;
+
+    &:active {
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .main-wrapper {
+    width: 90%;
+    margin-top: 24px;
+  }
+
+  .catalog {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 84px);
+  }
+}
